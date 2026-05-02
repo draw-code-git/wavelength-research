@@ -1,0 +1,54 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #f7f4ee;
+  --surface: rgba(255, 255, 255, 0.78);
+  --text: #1f1e1a;
+  --muted: #6d685e;
+  --line: #ddd6c7;
+  --accent: #23211b;
+  --space-1: 0.5rem;
+  --space-2: 1rem;
+  --space-3: 1.5rem;
+  --space-4: 2rem;
+  --space-5: 3rem;
+  --space-6: 4rem;
+  --font-sans:
+    "Avenir Next", "Avenir", "Segoe UI", "Helvetica Neue", sans-serif;
+  --font-serif:
+    "Iowan Old Style", "Palatino Linotype", "Book Antiqua", "Georgia", serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at top, rgba(255, 255, 255, 0.72), transparent 32%),
+    var(--background);
+  color: var(--text);
+  line-height: 1.65;
+}
+
+::selection {
+  background: rgba(52, 47, 36, 0.14);
+}
+
+@layer components {
+  .article-copy {
+    @apply text-[1rem] leading-[1.68] tracking-[0.002em] text-[color:var(--text)] sm:text-[1.0625rem];
+  }
+
+  .article-copy ul,
+  .article-copy ol {
+    @apply pl-6;
+  }
+
+  .article-copy li::marker {
+    color: var(--muted);
+  }
+}
